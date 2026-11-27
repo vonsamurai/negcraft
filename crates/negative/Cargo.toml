@@ -1,0 +1,32 @@
+[package]
+name = "negative"
+description = "Film negative to positive conversion: frame detection, film-base sampling, inversion, tone and colour models, roll analysis"
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+lightcraft-raw = { workspace = true }
+lightcraft-raster = { workspace = true }
+lightcraft-codecs = { workspace = true }
+lightcraft-color = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+jpeg-encoder = { workspace = true }
+tiff = { workspace = true }
+rustface = { workspace = true }
+tract-onnx = { workspace = true }
+rawler = { workspace = true, optional = true }
+
+[features]
+# LGPL-2.1 fallback raw decoder (rawler) for raws lightcraft-raw cannot read, e.g. Fuji compressed
+# RAF. Off by default here and in negcraft-cli. See THIRD-PARTY.md before distributing a binary.
+lgpl-raw = ["dep:rawler"]
+
+[lints]
+workspace = true

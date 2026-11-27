@@ -1,0 +1,11 @@
+/target
+/golden/*
+!/golden/README.md
+/look
+/tools/.venv
+/assets/models/*.bin
+/tools/verify/synth
+/tools/verify/selftest
+__pycache__/
+/assets/models/*.onnx
+/assets/models/*.txt

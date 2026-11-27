@@ -1,0 +1,28 @@
+[package]
+name = "negcraft-cli"
+description = "negcraft command line: film negative conversion, roll analysis, contact sheets"
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "negcraft"
+path = "src/main.rs"
+
+[dependencies]
+negative = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+# `lgpl-raw` reads Fuji compressed RAF through rawler (LGPL-2.1). It is OFF by default so that a
+# plain build links only permissively licensed code. Read THIRD-PARTY.md before you hand out a
+# binary built with `--features lgpl-raw`.
+default = []
+lgpl-raw = ["negative/lgpl-raw"]
+
+[lints]
+workspace = true
